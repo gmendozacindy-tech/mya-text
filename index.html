@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mya Beauty · Texto</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.5 -apple-system,system-ui,sans-serif;background:#fff;color:#24131d;text-align:center;padding:24px}
+@media(prefers-color-scheme:dark){body{background:#141016;color:#f7eef3}}
+a{display:block;margin:18px auto 0;max-width:320px;padding:16px;border-radius:14px;background:#d6336c;color:#fff;font-weight:700;text-decoration:none}
+p{color:#7d6873;margin:8px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <h1 style="font-size:24px;margin:0">Ouverture de Messages…</h1>
+  <p id="who"></p>
+  <a id="go" href="#">Ouvrir dans Messages</a>
+  <p>Après l’envoi, revenez à l’app Mya Beauty.</p>
+</main>
+<script>
+{
+  // The number and message travel in the #fragment, which browsers never send to any server.
+  const q = new URLSearchParams(location.hash.slice(1));
+  const to = (q.get('to') || '').replace(/[^\d+]/g, '');
+  const body = q.get('body') || '';
+  history.replaceState(null, '', location.pathname); // don't keep the message in history
+  const url = 'sms:' + to + '&body=' + encodeURIComponent(body);
+  document.getElementById('go').href = url;
+  document.getElementById('who').textContent = to ? 'À : ' + to : 'Aucun numéro reçu.';
+  if (to) location.href = url;
+}
+</script>
+</body>
+</html>
